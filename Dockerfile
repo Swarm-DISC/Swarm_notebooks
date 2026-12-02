@@ -5,7 +5,8 @@ FROM ${VRE_IMAGE}:${VRE_TAG}
 USER root
 
 # Register the base env kernel (notebooks execute here, untouched)
-RUN mamba run --no-capture-output -n base python -m ipykernel install --name base
+# (call the env's python directly: `mamba run --no-capture-output` is broken in mamba 2.x)
+RUN /opt/conda/bin/python -m ipykernel install --name base
 
 # Create isolated bookbuilder env for build tools only
 COPY .bookbuilder/conda-linux-64.lock /tmp/conda-linux-64.lock
