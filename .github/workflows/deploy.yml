@@ -15,8 +15,8 @@ concurrency:
   group: ${{ github.workflow }}
 
 env:
-  PRODUCTION_TAG: '1.0.14'
-  STAGING_TAG: '1.0.14'
+  PRODUCTION_TAG: '1.1.1-test2'
+  STAGING_TAG: '1.1.1-test2'
 
 jobs:
   book:
